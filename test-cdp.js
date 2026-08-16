@@ -3,7 +3,7 @@ const { spawn } = require('child_process');
 const http = require('http');
 const CHROME = 'C:/Program Files/Google/Chrome/Application/chrome.exe';
 const PORT = 9222;
-const APP = 'http://localhost:8080/';
+const APP = process.env.APP_URL || 'https://sweetpig97.github.io/igan-health/';
 
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 function getJson(path) {
@@ -61,7 +61,17 @@ async function main() {
 
   await cmd('Runtime.enable', {});
   await cmd('Page.enable', {});
-  await w(1500); // 等页面脚本执行完
+  // 等待页面脚本就绪（网络环境可能较慢，轮询最多30秒）
+  let ready = false;
+  for (let i = 0; i < 40; i++) {
+    try {
+      ready = await evalJs(`typeof openAddMeal === 'function' && document.title.length > 0`);
+      if (ready) break;
+    } catch (e) {}
+    await w(750);
+  }
+  if (!ready) { console.log('❌ 页面脚本未就绪（可能被网络原因阻塞）'); process.exit(1); }
+  await w(300);
 
   // 捕获错误 + 覆盖 alert
   await evalJs(`window.__errs=[];addEventListener('error',e=>__errs.push('ERR:'+e.message));addEventListener('unhandledrejection',e=>__errs.push('REJ:'+e.message));

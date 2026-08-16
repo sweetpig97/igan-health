@@ -1,8 +1,12 @@
-# 部署说明：GitHub Pages 一键上线（2条命令）
+# 部署说明：GitHub Pages 已上线 🎉
 
-本目录 `igan-site/` 是**已就绪的发布包**：`index.html` 是完整单文件应用（无任何外部依赖）。
+## ✅ 当前线上地址
 
-> 源文件在 `../igan-wechat/igan.html`（功能迭代请改源文件，然后运行 `./sync.sh` 重新生成 index.html）。
+**https://sweetpig97.github.io/igan-health/**
+
+仓库：https://github.com/sweetpig97/igan-health （public，Pages 从 main 分支根目录部署，已通过 16/16 自动化测试）
+
+更新发布：改 `../igan-wechat/igan.html` → `./sync.sh` → `git add -A && git commit -m ... && git push`，等 1 分钟即生效。
 
 ---
 
