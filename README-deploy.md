@@ -80,3 +80,10 @@ git add -A && git commit -m "update" && git push
 - **推送 403**：未登录，先 `gh auth login` 或配置 SSH key
 - **Pages 报 404**：等 2 分钟，或检查 Settings→Pages 分支/路径是否选对
 - **微信内打不开**：确认 https 正常；微信内置浏览器对未备案大陆域名有拦截提示，腾讯云 COS 或备案域名体验最好（GitHub Pages 在国外，微信一般可访问但速度一般，可做国内镜像，见 `../igan-wechat-account/01-公众号接入指南.md`）
+---
+
+## 📌 2026-08 结论（手机实测）
+
+- ✅ **正式入口：GitHub Pages**（手机微信/浏览器实测正常打开）
+- ❌ **COS 默认域名弃用**：手机浏览器把 *.myqcloud.com 当"存储下载域名"，会下载 HTML 文件而非渲染（服务器本身验证无误，纯浏览器识别问题）
+- 🆙 国内加速升级路径：**微信云开发静态托管（CloudBase）**（*.tcloudbaseapp.com，微信官方平台、无需备案）或 **备案域名 + CDN**（生产级）

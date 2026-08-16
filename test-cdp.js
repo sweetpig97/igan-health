@@ -28,7 +28,7 @@ function check(name, ok, extra) {
 async function main() {
   // 1) 启动 Chrome headless
   const chrome = spawn(CHROME, [
-    '--headless=new', '--disable-gpu', '--no-sandbox', '--mute-audio',
+    '--headless=new', '--disable-gpu', '--no-sandbox', '--mute-audio', '--no-proxy-server', '--ignore-certificate-errors',
     '--user-data-dir=' + __dirname + '/_profile_' + Date.now(),
     '--remote-debugging-port=' + PORT, APP
   ], { stdio: 'ignore', detached: true });
